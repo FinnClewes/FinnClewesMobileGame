@@ -16,4 +16,4 @@ MonoBehaviour:
   maxHealth: 6
   damage: 1
   coinReward: 30
-  sprite: {fileID: 7482667652216324306, guid: 84b9dc2fc855ecb478967ffb41f16543, type: 3}
+  sprite: {fileID: 21300000, guid: 534edbbc68723cd4782316014c807ec7, type: 3}

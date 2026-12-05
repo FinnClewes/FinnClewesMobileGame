@@ -78,7 +78,7 @@ Earlier cold-start figures of about 1.2 s and about 3.0 s were measured with a d
 | Temperature | 28.4 °C → 27.3 °C (−1.1 °C; phone was already warm from setup at the start) |
 | Thermal warnings | No ThrottlingImminent or Throttling in 10 minutes; max thermal level 0.64 |
 | Bottleneck (Adaptive Performance) | TargetFrameRate in both Balanced and High FPS |
-| Mitigation | On ThrottlingImminent or Throttling, render scale drops to 0.7 and frame rate is capped at 60; the player’s mode is restored on NoWarning. Tested in the Device Simulator (screenshot: [file name]) because the A55 never reached a warning |
+| Mitigation | On ThrottlingImminent or Throttling, render scale drops to 0.7 and frame rate is capped at 60; the player’s mode is restored on NoWarning. Tested in the Device Simulator (screenshot: thermalDownshift.png, thermalRestore.png) because the A55 never reached a warning |
 | Caveat |  |
  
 Evidence: `thermal-soak/minute-00.png`, `minute-05.png`, `minute-10.png`, `logcat-soak.txt`, `logcat-ap-events.txt`, `thermalDownshift.png`, `thermalRestore.png`, `thermalScaling.png`.
