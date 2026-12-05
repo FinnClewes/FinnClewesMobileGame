@@ -1,0 +1,2 @@
+https://github.com/FinnClewes/FinnClewesMobileGame/releases/tag/v0.5.0-CA2
+https://github.com/FinnClewes/FinnClewesMobileGame

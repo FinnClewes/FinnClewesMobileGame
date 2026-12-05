@@ -215,3 +215,35 @@ median 52
 ## total pss
 362875 KB
 354 MB
+
+# Monday 16/11/2026
+## One Fix column
+Let me attack <- i dont know what this means so im disregarding this
+Slight delay after defend
+Maybe add in more assets to keep user coming back
+Visual improvements, sprites, music, etc.
+graphics
+
+### Main things to fix
+### Graphics
+**Currently uses placeholder sprites, UI, etc.**
+- Get sprites for all enemies and UI.
+- Add scene background that switches every wave
+- **do for CA3**
+
+### UI Layout
+**Buttons are difficult to press and not layed out in a way that makes sense**
+- Improve button layout
+- Make buttons larger
+- Make change text size buttons functional for all UI
+- **do for CA3**
+
+### Navigation
+**No obvious way to navigate to pause and main menu.**
+- Add pause button to the game scene and add return to main menu button to pause menu.
+- **do for next week**
+
+### Defend System
+**The defend system is clunky and some players felt it wasn't a good system**
+- 
+- **do for CA3**

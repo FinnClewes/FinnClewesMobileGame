@@ -34,6 +34,18 @@ public class PauseMenu : MonoBehaviour
 
     public void OnResumePressed() => guard.SetPaused(false);
 
+    public void OnPausePressed() => guard.SetPaused(true);
+
+    public async void OnMainMenuPressed()
+    {
+        guard.SetPaused(false);   // un-freeze BEFORE leaving
+        try
+        {
+            await SceneLoader.Instance.Load("Menu", Application.exitCancellationToken);
+        }
+        catch (System.OperationCanceledException) { }
+    }
+
     public void OnSettingsPressed()
     {
         panel.SetActive(false);

@@ -218,7 +218,7 @@ public class TurnBasedCombat : MonoBehaviour
 
     async Awaitable EnemyTurn()
     {
-        await Awaitable.WaitForSecondsAsync(1f, ct);
+        await Awaitable.WaitForSecondsAsync(defending ? 0.3f : 1f, ct);
 
         await DoAttack(enemy, player);
         Haptics.Pulse();
