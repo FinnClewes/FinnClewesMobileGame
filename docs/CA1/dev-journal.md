@@ -251,3 +251,5 @@ graphics
 # Saturday 05/12/2026
 Fixed problems from feedback form
 For thermal mitigation, throttling imminent drops render scale to 0.7 (proof in screenshots)
+added bug-list (containing past and present bugs) and performance
+fixed bugs

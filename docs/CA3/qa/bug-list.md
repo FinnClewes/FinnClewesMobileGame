@@ -21,11 +21,11 @@ Owner for all items: FC (sole developer). Device: Samsung Galaxy A55 (SM-A556B),
 | B-11 | Difficulty too easy / coins too low | Medium | Play a full run | Expected: first death around waves 4–6. Actual: testers found it easy | `scalePerWave` raised and coin rewards doubled (Slime 30, Goblin 50, Ogre 120) | `survey/insights.md` |
 | B-12 | Balanced mode overrides the device tier’s render scale | Low | Force tier Low, relaunch, open Settings and toggle Balanced | Render scale becomes 1.0 instead of 0.75. | PerformanceMode now stores the active tier's render scale on first Apply and scales relative to it (Balanced = tier scale, High FPS = tier × 0.8) | code diff |
 | B-13 | Text size setting does not change all text | Low | Settings > Large text | Some labels stay the same size. | TextScale was attached to 7 of 29 labels; added to every TMP text in Game, Menu, Result and the Enemy prefab | scene diff |
+| K-04 | Coins bought in the shop are lost on death | High (ethical) | Buy 500 coins, die | Run reset wipes purchased coins. Remove the CoinShop button | Removed the paid coin shop button. Run-reset design meant purchased coins were lost on death (ethical issue from Pack 1). The game now has no in-app purchases. | scene diff |
  
 ## Open (known issues)
  
 | ID | Title | Severity | Repro steps | Workaround / plan |
 |---|---|---|---|---|
-| K-02 | Managed heap over budget (39.5 MB vs 32 MB) | Medium | Memory Profiler capture after 60 s in a fight | No player-visible effect; total PSS still inside budget. [Cause/plan] |
-| K-04 | Coins bought in the shop are lost on death | High (ethical) | Buy 500 coins, die | Run reset wipes purchased coins. [Remove the CoinShop button, or keep purchased coins separate] |
+| K-02 | Managed heap over budget (39.5 MB vs 32 MB) | Medium | Memory Profiler capture after 60 s in a fight | No player-visible effect; total PSS still inside budget. lower the budget-vs-measured gap by checking TMP font assets and the pool size after CA3; re-measure on a release build. |
 | K-05 | Survey sample below target | — | — | 8 of 10 responses collected; insights drawn from the smaller sample |
