@@ -5,6 +5,7 @@ public enum PerfMode { Balanced = 0, HighFps = 1 };
 public class PerformanceMode : MonoBehaviour
 {
     const string Key = "perf_mode";
+    float baseScale = -1f;
 
     public static PerformanceMode Instance { get; private set; }
 
@@ -22,7 +23,8 @@ public class PerformanceMode : MonoBehaviour
         var urp = UniversalRenderPipeline.asset;
         if (urp != null)
         {
-            urp.renderScale = high ? 0.8f : 1.0f;
+            if (baseScale < 0f) baseScale = urp.renderScale;
+            urp.renderScale = high ? baseScale * 0.8f : baseScale;
         }
         PlayerPrefs.SetInt(Key, (int)mode);
         PlayerPrefs.Save();
