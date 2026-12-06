@@ -4,14 +4,19 @@ using UnityEngine;
 public class BuildStamp : MonoBehaviour
 {
     public TMP_Text label;
-    
+
     void Start()
     {
         string guid = Application.buildGUID;
         string id = guid.Length >= 8 ? guid.Substring(0, 8) : guid;
         double hz = Screen.currentResolution.refreshRateRatio.value;
+
+        var dateAsset = Resources.Load<TextAsset>("build_date");
+        string built = dateAsset != null ? dateAsset.text : "editor";
+
         label.text =
-            $"v{Application.version} ({id})\n"
+            $"{Application.productName}\n"
+            + $"v{Application.version} ({id}) - built {built}\n"
             + $"{SystemInfo.deviceModel}\n"
             + $"{SystemInfo.operatingSystem}\n"
             + $"{SystemInfo.systemMemorySize} MB RAM  "
