@@ -1,117 +1,111 @@
- # Game Title: Adventurer's Path
+# Adventurer's Path
 
- ## Option Number: 
- 3 - Micro Turn-Based Tactics
+**Option:** 3 – Micro Turn-Based Tactics
+**Author:** Finn Clewes · Mobile Game Development (CA3)
+**Version:** 1.0.0 (Bundle Version Code 6) · Package `com.finnclewes.mobilegame`
 
-## [Boot] Line Info
- [Boot] samsung SM-A556B | Android OS 14 / API-34 (UP1A.231005.007/A556BXXS7AYC6) | Vulkan | 1080x2340 @ 450 dpi
+A turn-based battler for one-handed portrait play. Every enemy shows its next attack, and every turn you decide whether to Attack or Defend. Earn coins, buy upgrades, and survive escalating waves with an Ogre boss every third wave.
 
-## Build Steps
-### Check the phone is connected
-```bash
-adb devices
-# List of devices attached
-# R58M12ABCDE   device
+## Controls
+
+| Control | What it does |
+|---|---|
+| **Attack** | Hit the enemy for your current damage. |
+| **Defend** | Block the enemy's next attack completely. Best used when the intent shows a red **HEAVY** attack (every 3rd enemy turn, double damage). |
+| **Damage upgrade** | +1 damage. The cost is shown on the button and rises ×1.5 per level. |
+| **Health upgrade** | +3 max HP (also heals by 3). The cost rises ×1.5 per level. |
+| **Pause** | Opens the pause menu: **Resume** or **Main Menu**. |
+| **Retry** (result screen) | Start a new run. Upgrades reset at the end of every run. |
+| **Settings** (main menu) | Text size (Small / Normal / Large), haptics on/off, High FPS mode, quality tier override (Auto / Low / Mid / High). |
+| **About** (main menu) | Title, version, build ID, build date, device info, and a feedback link. |
+
+## Device targets
+
+- **Minimum:** Android 8.0 (API 26), ARM64 (arm64-v8a), Vulkan
+- **Orientation:** portrait only
+- **Primary test device:** Samsung Galaxy A55 (SM-A556B), Android 14 / API 34, 1080×2340 @ 450 dpi, 60 Hz, Mid tier
+- **Peer test device:** ELI-NX9, Android 16, Mid tier
+- Works offline; no account or network needed.
+
+Boot line from the test device:
 ```
-### Install the APK
-```bash
-adb install -r Builds/MyGame-dev.apk
-# Performing Streamed Install
-# Success
-```
-### Launch the game
-```bash
-adb shell monkey -p com.finnclewes.mobilegame 1
-adb logcat -s Unity
-# [Boot] SM-S911B | Android OS 15 / API-35 | Vulkan | 1080x2340 @ 425 dpi
+[Boot] samsung SM-A556B | Android OS 14 / API-34 (UP1A.231005.007/A556BXXS7AYC6) | Vulkan | 1080x2340 @ 450 dpi
 ```
 
-## Keystore Info
-Alias name: mygame
+## Install the final build
 
-File path: C:\Users\ainec\Documents\College\Semester 7\Mobile Game Dev\keystores\mygame-release.keystore
+The signed release APK is in `Builds/Final/AdventurersPath.apk`.
 
-Creation date: 16 Sep 2026
+1. On the phone, turn on **Developer options > USB debugging** and connect it by USB.
+2. Check the phone is connected:
+   ```bash
+   adb devices
+   # List of devices attached
+   # <serial>   device
+   ```
+3. Install:
+   ```bash
+   adb install -r Builds/Final/AdventurersPath.apk
+   # Performing Streamed Install
+   # Success
+   ```
+   If you see `INSTALL_FAILED_UPDATE_INCOMPATIBLE`, run `adb uninstall com.finnclewes.mobilegame` and install again.
+4. Launch it from the home screen, or:
+   ```bash
+   adb shell monkey -p com.finnclewes.mobilegame 1
+   adb logcat -s Unity    # shows the [Boot] line and telemetry events
+   ```
 
-Entry type: PrivateKeyEntry
+## Build from source
 
-Certificate chain length: 1
-
-Certificate[1]:
-
-Owner: O=DefaultCompany
-
-Issuer: O=DefaultCompany
-
-Serial number: 511faa4c
-
-Valid from: Wed Sep 16 14:27:03 IST 2026 until: Thu Sep 03 14:27:03 IST 2076
-
-Validity: 50 years
-
-Certificate fingerprints:
-
-         SHA1: 91:13:01:3C:2F:D7:0E:06:2C:5A:10:27:CE:6D:99:64:01:90:9D:33
-         SHA256: 7F:4B:03:CD:5F:2D:A8:5D:18:09:8B:EC:33:4A:37:9D:93:8E:1C:CD:69:98:C7:68:1E:13:3C:14:8C:BD:4A:5E
-
-Signature algorithm name: SHA1withRSA (weak)
-
-Subject Public Key Algorithm: 2048-bit RSA key
-
-Version: 3
-
-## Input Threshold
-### TapMax
-0.3f
-### SwipeDp 
-50f
-
-
-
-## Target API Policy Page
-https://support.google.com/googleplay/android-developer/answer/11926878 
-
-"C:\Users\ainec\Documents\College\Semester 7\Mobile Game Dev\keystores\mygame-release.keystore"
-
-
-## Build
-Requirements: Unity 6000.6.0f1 with the Android Build Support module (including OpenJDK and Android SDK & NDK Tools), and `adb` (Android platform-tools) on your PATH.
+Requirements: Unity **6000.6.0f1** with Android Build Support (OpenJDK, Android SDK & NDK Tools), and `adb` (Android platform-tools) on your PATH.
 
 1. Clone the repository:
-```bash
-git clone https://github.com/FinnClewes/FinnClewesMobileGame.git
-``` 
-2. Open Unity Hub, click **Add > Add project from disk**, and select the cloned folder. Open it with Unity 6000.6.0f1. The first import takes a few minutes.
-
+   ```bash
+   git clone https://github.com/FinnClewes/FinnClewesMobileGame.git
+   ```
+2. In Unity Hub, click **Add > Add project from disk**, select the cloned folder, and open it with Unity 6000.6.0f1. The first import takes a few minutes.
 3. Open **File > Build Profiles**, select **Android** and click **Switch Platform**.
-
 4. Check **Project Settings > Player > Android > Other Settings**:
    - Scripting Backend: **IL2CPP**
    - Target Architectures: **ARM64** only
    - Package Name: `com.finnclewes.mobilegame`
-   - Version: `0.3.0`
-   - Bundle Version Code: `3`
-   - Minimum API Level: [26] (Android 14)
+   - Version: `1.0.0`, Bundle Version Code: `6`
+   - Minimum API Level: **26 (Android 8.0)**
+5. Check the scene list in the Build Profile is, in order: `Boot`, `Menu`, `Game`, `Result`. **Always start Play from the Boot scene**: it creates the Wallet, SceneLoader and performance services that the other scenes use.
+6. Release signing uses my own keystore, which is not included in this repository. To build your own copy, either add your own keystore in **Publishing Settings** or turn on **Development Build** to use Unity's debug key.
+7. Turn **Build App Bundle (Google Play)** off, click **Build**, and save as `Builds/Final/AdventurersPath.apk`. Then install it as above.
 
-5. In **File > Build Profiles > Android**, turn **Development Build** off and **Build App Bundle (Google Play)** off.
+## Repository layout
 
-6. Click **Build** and save the file as `releases/MyGame-0.3.0-arm64.apk`.
-
-7. Connect the phone with USB debugging on and install:
 ```
-   adb install -r releases/MyGame-0.2.0-arm64.apk
+Assets/            Scripts (Gameplay, Economy, Performance, UI), Scenes, Art
+Builds/Final/      AdventurersPath.apk, gameplay capture (≤90 s), showcase video
+docs/CA3/QA/       Bug list, performance page, test plan, device matrix, survey, thermal screenshots
+docs/Journal/      CA3 reflective journal
+docs/Slides/       Showcase slide deck (PDF and PPTX)
+docs/CA1, docs/CA2 Earlier assessment evidence
 ```
-Expected output: `Success`.
 
-8. If you see `INSTALL_FAILED_UPDATE_INCOMPATIBLE`, run `adb uninstall com.finnclewes.mobilegame` and install again.
+`Builds/` is excluded from Git, so the APK and videos are supplied in the submission ZIP.
 
-## Device Targets
-- **Minimum API level:** [26] (Android 14)
-- **Architecture:** ARM64 (arm64-v8a)
+## Input thresholds
+
+- TapMax: `0.3f`
+- SwipeDp: `50f`
+
+## Target API policy
+
+https://support.google.com/googleplay/android-developer/answer/11926878
 
 ## AI assistance
-AI was used to further explain instructions if I was confused about the wording of a step or if i couldn't find the location of a setting in Unity
 
-AI was also used to write the placeholder moving boxes script that was implemented for testing purposes
+I used Claude (Anthropic) throughout the module. It was used to:
+- explain lab instructions and find Unity settings
+- review my code and help debug problems, such as the Retry bug and scene wiring
+- write the placeholder moving-boxes test script (Week 3)
+- generate the art (characters, buttons, panel, background, app icon)
+- build the showcase slide deck template
+- format these build instructions
 
-AI was used to format the build instructions
+I wrote the gameplay code (combat, enemies, waves, economy, persistence and thermal scaling) myself. Full details are in the reflective journal.
