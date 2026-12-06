@@ -18,7 +18,8 @@
 /[Tt]emp/
 /[Oo]bj/
 /[Bb]uild/
-/[Bb]uilds/
+/[Bb]uilds/*
+!/[Bb]uilds/Final/
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
 *.log
